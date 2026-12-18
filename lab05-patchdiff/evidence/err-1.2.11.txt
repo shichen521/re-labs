@@ -1,0 +1,47 @@
+=================================================================
+==675==ERROR: AddressSanitizer: global-buffer-overflow on address 0x571267cf17da at pc 0x571267ceb107 bp 0x7ffe94998a00 sp 0x7ffe949989f8
+READ of size 1 at 0x571267cf17da thread T0
+    #0 0x571267ceb106 in compress_block /tmp/lab05-zlib/zlib-1.2.11/trees.c:1091
+    #1 0x571267ceddaf in _tr_flush_block /tmp/lab05-zlib/zlib-1.2.11/trees.c:979
+    #2 0x571267cde6d7 in deflate_slow /tmp/lab05-zlib/zlib-1.2.11/deflate.c:2011
+    #3 0x571267ce3386 in deflate /tmp/lab05-zlib/zlib-1.2.11/deflate.c:1003
+    #4 0x571267cdc66e in main poc.c:28
+    #5 0x7a81a0d1dfb9  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29fb9) (BuildId: a226e0f150be89099d375c6b865b1dba794648ae)
+    #6 0x7a81a0d1e0d6 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a0d6) (BuildId: a226e0f150be89099d375c6b865b1dba794648ae)
+    #7 0x571267cdc1e0 in _start (/tmp/lab05-zlib/poc-1.2.11+0x21e0) (BuildId: 52723d2b40659cd5a1a8f1790c098433e1aae587)
+
+0x571267cf17da is located 6 bytes before global variable 'static_dtree' defined in 'trees.h:64:21' (0x571267cf17e0) of size 120
+0x571267cf17da is located 26 bytes after global variable '_dist_code' defined in 'trees.h:73:25' (0x571267cf15c0) of size 512
+SUMMARY: AddressSanitizer: global-buffer-overflow /tmp/lab05-zlib/zlib-1.2.11/trees.c:1091 in compress_block
+Shadow bytes around the buggy address:
+  0x571267cf1500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x571267cf1580: 00 00 00 00 f9 f9 f9 f9 00 00 00 00 00 00 00 00
+  0x571267cf1600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x571267cf1680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x571267cf1700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x571267cf1780: 00 00 00 00 00 00 00 00 f9 f9 f9[f9]00 00 00 00
+  0x571267cf1800: 00 00 00 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9
+  0x571267cf1880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x571267cf1900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x571267cf1980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x571267cf1a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==675==ABORTING

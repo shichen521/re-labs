@@ -1,0 +1,22 @@
+# 函数级二进制 diff zlib 1.2.11 vs 1.2.12 (deflate.o, -O2)
+
+== nm -S 大小 ==
+deflate              4694 ->   4884  (+190)
+deflate_fast         1138 ->   1218  (+80)
+deflateInit2_         831 ->    815  (-16)
+deflate_slow         1488 ->   1586  (+98)
+deflate_stored       1240 ->   1294  (+54)
+
+== 关键函数指令数 ==
+deflate           1145 ->  1180
+deflate_slow       354 ->   372
+_tr_flush_block      0 ->     0
+
+== trees.o 的 _tr_flush_block ==
+1.2.11   size= 1705 insn= 424
+1.2.12   size= 1705 insn= 424
+
+== DWARF 结构体成员 ==
+1.2.11   sym_buf 出现次数 = 0
+1.2.12   sym_buf 出现次数 = 1
+说明：trees.o 的 _tr_flush_block 大小未变（修复在 deflate.c 缓冲布局 + 头文件宏内联，非该函数本身）

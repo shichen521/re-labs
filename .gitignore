@@ -1,0 +1,9 @@
+# build outputs / generated files
+*.o
+*.so
+*.a
+/hook.log
+/go_plain
+/go_stripped
+/target
+/crackme
