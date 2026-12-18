@@ -2,8 +2,8 @@
 *.o
 *.so
 *.a
-/hook.log
-/go_plain
-/go_stripped
-/target
-/crackme
+hook.log
+go_plain
+go_stripped
+target
+crackme

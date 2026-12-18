@@ -1,3 +1,0 @@
-HOOK loaded
-HOOK fread_unlocked stdin bytes=92160 data=abc
-HOOK fwrite_unlocked stdout bytes=4 data=YWJj
